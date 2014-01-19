@@ -1,5 +1,3 @@
-# FreeStreamer FAQ
-
 ## Is it possible to control volume programmatically?
 
 As far as I know, controlling the device volume is not fully available for iOS application developers (probably for safety reasons, think about the possible hearing damage by programming errors).
