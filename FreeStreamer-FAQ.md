@@ -7,3 +7,15 @@ So you can either stick to [MPVolumeView](https://developer.apple.com/library/io
 `- (void)setVolume:(float)volume;`
 
 The volume parameter is between 0.0 to 1.0. The problem with this approach, though, is that the maximum volume is still constrained by the system volume.
+
+## Is it possible to customize the stream buffer sizes?
+
+Yes. Use FSStreamConfiguration and use initWithConfiguration to create the stream:
+
+<pre>
+FSStreamConfiguration myConfig = makeFreeStreamerDefaultConfiguration();
+    
+myConfig.httpConnectionBufferSize *= 2;
+    
+FSAudioStream *stream = [[FSAudioStream alloc] initWithConfiguration:myConfig];
+</pre> 
