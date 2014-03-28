@@ -15,7 +15,7 @@ Yes. Use FSStreamConfiguration and use initWithConfiguration to create the strea
 <pre>
 FSStreamConfiguration myConfig = makeFreeStreamerDefaultConfiguration();
     
-myConfig.httpConnectionBufferSize *= 2;
+myConfig.httpConnectionBufferSize /= 2;
     
 FSAudioStream *stream = [[FSAudioStream alloc] initWithConfiguration:myConfig];
 </pre> 
