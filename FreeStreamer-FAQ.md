@@ -6,7 +6,7 @@ So you can either stick to [MPVolumeView](https://developer.apple.com/library/io
 
 `- (void)setVolume:(float)volume;`
 
-The volume parameter is between 0.0 to 1.0. The problem with this approach, though, is that the maximum volume is still constrained by the system volume.
+The volume parameter is between 0.0 to 1.0. Note that with this approach, though, the maximum volume is constrained by the system volume.
 
 ## Is it possible to customize the stream buffer sizes?
 
