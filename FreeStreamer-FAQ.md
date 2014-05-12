@@ -19,3 +19,23 @@ myConfig.httpConnectionBufferSize /= 2;
     
 FSAudioStream *stream = [[FSAudioStream alloc] initWithConfiguration:myConfig];
 </pre> 
+
+## I get a build error when installed from CocoaPods
+
+This can be fixed by the following steps:
+
+1. Go to the Build Settings of pods
+2. Change the target to Pods-FreeStreamer (in the top left corner)
+3. Check these two parameters:
+
+<pre>
+C++ Language Dialect
+C++ Standard Library
+</pre>
+
+The both parameters need to match:
+
+<pre>
+C++ Language Dialect = GNU++11 ...
+C++ Standard Library = libstdc++ (GNU C++ ...
+</pre>
