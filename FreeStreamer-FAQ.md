@@ -42,6 +42,6 @@ C++ Standard Library = libstdc++ (GNU C++ ...
 
 ## What does strict content type checking means?
 
-With strict content type checking, if the server responds a non-audio type as the MIME type of the stream, the stream won't play. But if the strict content type checking is disabled, FreeStreamer will try to play the stream regardless of the MIME type.
+With strict content type checking, if the server responds a non-audio type as the [MIME](http://en.wikipedia.org/wiki/Internet_media_type) type of the stream, the stream won't play. But if the strict content type checking is disabled, FreeStreamer will try to play the stream regardless of the MIME type.
 
 Defining the AS_RELAX_CONTENT_TYPE_CHECK macro changes the default behavior so that strict content type checking is disabled by default (see [audio_stream.cpp](https://github.com/muhku/FreeStreamer/blob/master/astreamer/audio_stream.cpp#L17):17).
