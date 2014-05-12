@@ -1,1 +1,1 @@
-Welcome to the FreeStreamer wiki!
+[FAQ](https://github.com/muhku/FreeStreamer/wiki/FreeStreamer-FAQ)
