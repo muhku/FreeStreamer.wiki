@@ -2,7 +2,7 @@
 
 As far as I know, controlling the device volume is not fully available for iOS application developers (probably for safety reasons, think about the possible hearing damage by programming errors).
 
-So you can either stick to [MPVolumeView](https://developer.apple.com/library/ios/documentation/mediaplayer/reference/MPVolumeView_Class/Reference/Reference.html) and let the user control the volume, or, you can directly set the volume using the following method in FSAudioStream:
+So you can either stick to [MPVolumeView](https://developer.apple.com/library/ios/documentation/mediaplayer/reference/MPVolumeView_Class/Reference/Reference.html) and let the user control the volume, or, you can directly set the volume using the following method in FSAudioStream / FSAudioController:
 
 `- (void)setVolume:(float)volume;`
 
@@ -45,3 +45,9 @@ C++ Standard Library = libstdc++ (GNU C++ ...
 With strict content-type checking, if the server responds a non-audio type as the [MIME](http://en.wikipedia.org/wiki/Internet_media_type) type of the stream, the stream won't play. But if the strict content-type checking is disabled, FreeStreamer will try to play the stream regardless of the MIME type.
 
 Defining the AS_RELAX_CONTENT_TYPE_CHECK macro changes the default behavior so that strict content-type checking is disabled by default (see [audio_stream.cpp](https://github.com/muhku/FreeStreamer/blob/master/astreamer/audio_stream.cpp#L17):17).
+
+## How can I record a stream?
+
+Set the _FSAudioStream.outputFile_ property and the stream is stored to the provided location. In this way the stored audio is the original compressed audio.
+
+The other possibility is to access the PCM audio samples via _FSPCMAudioStreamDelegate_ protocol and then store them. You can choose whatever format you will use for storing. You need to implement the logic in the delegate yourself.
