@@ -13,11 +13,10 @@ The volume parameter is between 0.0 to 1.0. Note that with this approach, though
 Yes. Use FSStreamConfiguration and use initWithConfiguration to create the stream:
 
 <pre>
-FSStreamConfiguration myConfig = makeFreeStreamerDefaultConfiguration();
+FSStreamConfiguration *config = [[FSStreamConfiguration alloc] init];
+config.httpConnectionBufferSize /= 2;
     
-myConfig.httpConnectionBufferSize /= 2;
-    
-FSAudioStream *stream = [[FSAudioStream alloc] initWithConfiguration:myConfig];
+FSAudioStream *stream = [[FSAudioStream alloc] initWithConfiguration:config];
 </pre> 
 
 ## I get a build error when installed from CocoaPods
@@ -71,4 +70,15 @@ Seeking is not supported for all types of files. Also, the server needs to suppo
 
 <pre>
 https://dl.dropboxusercontent.com/u/995250/FreeStreamer/As%20long%20as%20the%20stars%20shine.mp3
+</pre>
+
+## Can I change the default user agent?
+
+Yes. Just supply the configuration value.
+
+<pre>
+FSStreamConfiguration *config = [[FSStreamConfiguration alloc] init];
+config.userAgent = @"MyUserAgent";
+
+FSAudioStream *stream = [[FSAudioStream alloc] initWithConfiguration:config];
 </pre>
