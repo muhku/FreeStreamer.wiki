@@ -48,6 +48,15 @@ Defining the AS_RELAX_CONTENT_TYPE_CHECK macro changes the default behavior so t
 
 ## How can I record a stream?
 
-Set the _FSAudioStream.outputFile_ property and the stream is stored to the provided location. In this way the stored audio is the original compressed audio.
+Set the _FSAudioStream.outputFile_ property and the stream is stored to the provided location. In this way the stored audio is the original compressed audio. The following code should work on iOS:
+
+<pre>
+NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
+NSString *documentsDirectory = paths[0];
+NSString *fileName = [documentsDirectory stringByAppendingPathComponent:@"test.mp3"];
+NSURL *url = [NSURL fileURLWithPath:fileName];
+
+stream.outputFile = url;
+</pre>
 
 The other possibility is to access the PCM audio samples via _FSPCMAudioStreamDelegate_ protocol and then store them. You can choose whatever format you will use for storing. You need to implement the logic in the delegate yourself.
