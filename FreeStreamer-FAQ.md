@@ -10,7 +10,7 @@ The volume parameter is between 0.0 to 1.0. Note that with this approach, though
 
 ## Is it possible to customize the stream buffer sizes?
 
-Yes. Use FSStreamConfiguration and use initWithConfiguration to create the stream:
+Yes. Use [FSStreamConfiguration](http://freestreamer.io/api/Classes/FSStreamConfiguration.html) and use initWithConfiguration to create the stream:
 
 <pre>
 FSStreamConfiguration *config = [[FSStreamConfiguration alloc] init];
