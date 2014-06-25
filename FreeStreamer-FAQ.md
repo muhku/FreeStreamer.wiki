@@ -82,3 +82,14 @@ config.userAgent = @"MyUserAgent";
 
 FSAudioStream *stream = [[FSAudioStream alloc] initWithConfiguration:config];
 </pre>
+
+## How to start playback from specific position?
+
+Let's say you are streaming a file and want to resume the playback from the middle of the file.
+
+For this, you need to store the current seek byte offset before the stream gets stopped (it must be in the playing state). See:
+
+http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/currentSeekByteOffset
+
+Then, you start the stream playback with the playFromOffset method by providing the offset that was stored:
+http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/playFromOffset:
