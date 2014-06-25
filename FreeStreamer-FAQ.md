@@ -60,3 +60,15 @@ stream.outputFile = url;
 </pre>
 
 The other possibility is to access the PCM audio samples via _FSPCMAudioStreamDelegate_ protocol and then store them. You can choose whatever format you will use for storing. You need to implement the logic in the delegate yourself.
+
+## How can I seek a stream?
+
+Please take a look at the example project: https://github.com/muhku/FreeStreamer/blob/master/FreeStreamerMobile/FSPlayerViewController.m#L511
+
+Basically you need to call the seekToPosition method of audio stream.
+
+Seeking is not supported for all types of files. Also, the server needs to support content range requests. As an example file for seeking, you may try the one used in the unit tests:
+
+<pre>
+https://dl.dropboxusercontent.com/u/995250/FreeStreamer/As%20long%20as%20the%20stars%20shine.mp3
+</pre>
