@@ -96,4 +96,4 @@ http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/playFromOffset:
 
 ## Is there a way to play a stream at a faster rate than 1x?
 
-Yes. See [http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/setPlayRate:][setPlayRate] in FSAudioStream. Notice that you may have to increase the buffer sizes accordingly using FSStreamConfiguration.
+Yes. See (setPlayRate)[http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/setPlayRate:] in FSAudioStream. Notice that you may have to increase the buffer sizes accordingly using FSStreamConfiguration.
