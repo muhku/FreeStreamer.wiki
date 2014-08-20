@@ -93,3 +93,7 @@ http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/currentSeekByte
 
 Then, you start the stream playback with the playFromOffset method by providing the offset that was stored:
 http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/playFromOffset:
+
+## Is there a way to play a stream at a faster rate than 1x?
+
+Yes. See setPlayRate in FSAudioStream. Notice that you may have to increase the buffer sizes accordingly using FSStreamConfiguration.
