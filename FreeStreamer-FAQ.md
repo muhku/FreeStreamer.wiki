@@ -97,3 +97,15 @@ http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/playFromOffset:
 ## Is there a way to play a stream at a faster rate than 1x?
 
 Yes. See [setPlayRate](http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/setPlayRate:) in FSAudioStream. Notice that you may have to increase the buffer sizes accordingly using FSStreamConfiguration.
+
+## How does the stream buffering / preloading works?
+
+If the stream receives more data from the network than is currently needed for playback, it is cached. The maximum number of cached bytes is determined by the maxPrebufferedByteCount property in the FSStreamConfiguration class:
+
+http://freestreamer.io/api/Classes/FSStreamConfiguration.html#//api/name/maxPrebufferedByteCount
+
+By default, 1MB is cached.
+
+To get the preload progress (how many bytes are loaded), use the prebufferedByteCount property in FSAudioStream:
+
+http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/prebufferedByteCount
