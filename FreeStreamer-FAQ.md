@@ -109,3 +109,15 @@ By default, 1MB is cached.
 To get the preload progress (how many bytes are loaded), use the prebufferedByteCount property in FSAudioStream:
 
 http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/prebufferedByteCount
+
+## How can I play local files?
+
+You need to provide a local file URL. For example, if you a file named test.mp3 located in the application's main bundle, the following should work:
+
+<pre>
+NSBundle* myBundle = [NSBundle mainBundle];
+NSString* myAudioFile = [myBundle pathForResource:@"test" ofType:@"mp3"];
+NSURL* url = [NSURL fileURLWithPath:myAudioFile];
+
+self.audioController.url = url;
+</pre>
