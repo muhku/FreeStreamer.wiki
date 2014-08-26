@@ -121,3 +121,7 @@ NSURL* url = [NSURL fileURLWithPath:myAudioFile];
 
 self.audioController.url = url;
 </pre>
+
+## Can I add custom playback sources besides HTTP and local files?
+
+Yes. See the [https://github.com/muhku/FreeStreamer/blob/master/astreamer/input_stream.h Input_Stream] class.
