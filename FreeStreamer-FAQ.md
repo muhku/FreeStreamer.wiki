@@ -112,7 +112,7 @@ http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/prebufferedByte
 
 ## How can I play local files?
 
-You need to provide a local file URL. For example, if you a file named test.mp3 located in the application's main bundle, the following should work:
+You need to provide a local file URL. For example, if you have a file named test.mp3 located in the application's main bundle, the following should work:
 
 <pre>
 NSBundle* myBundle = [NSBundle mainBundle];
