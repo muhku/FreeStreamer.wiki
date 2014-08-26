@@ -72,6 +72,8 @@ Seeking is not supported for all types of files. Also, the server needs to suppo
 https://dl.dropboxusercontent.com/u/995250/FreeStreamer/As%20long%20as%20the%20stars%20shine.mp3
 </pre>
 
+As a further notice, seeking is always supported for locally stored files (using the File_Stream input stream).
+
 ## Can I change the default user agent?
 
 Yes. Just supply the configuration value.
