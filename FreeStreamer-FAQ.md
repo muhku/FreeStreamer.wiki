@@ -124,4 +124,6 @@ self.audioController.url = url;
 
 ## Can I add custom playback sources besides HTTP and local files?
 
-Yes. See the [Input_Stream](https://github.com/muhku/FreeStreamer/blob/master/astreamer/input_stream.h) class.
+Yes. See the [Input_Stream](https://github.com/muhku/FreeStreamer/blob/master/astreamer/input_stream.h) class. You need to implement your custom Input_Stream by implementing all the virtual methods. For the simplest implementation, see the [File_Stream](https://github.com/muhku/FreeStreamer/blob/master/astreamer/file_stream.cpp) class.
+
+To plug the custom Input_Stream in, see the setUrl() function of the [Audio_Stream](https://github.com/muhku/FreeStreamer/blob/master/astreamer/audio_stream.cpp#L369) class. You don't need to touch any other part of the streamer. Using a custom URL scheme for your input stream may be a good idea.
