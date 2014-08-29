@@ -129,3 +129,9 @@ self.audioController.url = url;
 Yes. See the [Input_Stream](https://github.com/muhku/FreeStreamer/blob/master/astreamer/input_stream.h) class. You need to implement your custom Input_Stream by implementing all the virtual methods. For the simplest implementation, see the [File_Stream](https://github.com/muhku/FreeStreamer/blob/master/astreamer/file_stream.cpp) class.
 
 To plug the custom Input_Stream in, see the setUrl() function of the [Audio_Stream](https://github.com/muhku/FreeStreamer/blob/master/astreamer/audio_stream.cpp#L369) class. You don't need to touch any other part of the streamer. Using a custom URL scheme for your input stream may be a good idea.
+
+## Is it safe to use the streamer from multiple threads?
+
+The short answer is no. The streamer hasn't been designed to be thread-safe. By adding synchronization to the code by default all the methods had to be synchronized. This would slower the performance for the users, who are not calling the streamer from multiple threads. The recommended usage is to use the streamer from the main thread and from the other threads, use something like [performSelectorOnMainThread](https://developer.apple.com/library/mac/documentation/Cocoa/reference/Foundation/Classes/nsobject_Class/Reference/Reference.html#//apple_ref/occ/instm/NSObject/performSelectorOnMainThread:withObject:waitUntilDone:).
+
+The streamer itself is designed to be asynchronous so by using some threading scheme there shouldn't be an advantage as the I/O doesn't really block. But, if you really want to do this, you could wrap the streamer in another class which does the synchronization before calling the streamer's own methods.
