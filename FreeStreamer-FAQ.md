@@ -142,5 +142,5 @@ Usually HTTP servers have a configurable timeout for the maximum duration of HTT
 
 There are some ways to mitigate the problem:
 - If you have access to the HTTP server configuration, it could be possible to increase the timeouts.
-- It is possible to increase the local in-memory cache for the streamer. This can play time, in a sense. If the file fits in the local cache, the connection to the server is closed sooner and the problem disappears. The disadvantage is that for big files, this may not be feasible (think about allocating, say 20MB of cache memory). But it is possible to experiment with the local cache sizes (see the maxPrebufferedByteCount property).
+- It is possible to increase the local in-memory cache for the streamer. This can play time, in a sense. If the file fits in the local cache, the connection to the server is closed sooner and the problem disappears. The disadvantage is that for big files, this may not be feasible (think about allocating, say 20MB of cache memory). But it is possible to experiment with the local cache sizes (see the maxPrebufferedByteCount property). By default FreeStreamer caches a maximum 1MB of data. This works reasonable well for small files.
 - Download the files before starting to stream and then stream them as a local file.
