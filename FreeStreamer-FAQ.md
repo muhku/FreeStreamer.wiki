@@ -135,3 +135,12 @@ To plug the custom Input_Stream in, see the setUrl() function of the [Audio_Stre
 The short answer is no. The streamer hasn't been designed to be thread-safe. By adding synchronization to the code by default all the methods had to be synchronized. This would slower the performance for the users, who are not calling the streamer from multiple threads. The recommended usage is to use the streamer from the main thread and from the other threads, use something like [performSelectorOnMainThread](https://developer.apple.com/library/mac/documentation/Cocoa/reference/Foundation/Classes/nsobject_Class/Reference/Reference.html#//apple_ref/occ/instm/NSObject/performSelectorOnMainThread:withObject:waitUntilDone:).
 
 The streamer itself is designed to be asynchronous so by using some threading scheme there shouldn't be an advantage as the I/O doesn't really block. But, if you really want to do this, you could wrap the streamer in another class which does the synchronization before calling the streamer's own methods.
+
+## I was streaming a long podcast and the playback was interrupted by a network error. What happened?
+
+Usually HTTP servers have a configurable timeout for the maximum duration of HTTP connections. If the timeout is reached, then the server will reply with a "connection reset by peer" message. When the streamer is streaming a long file, it could be requesting data from the server for the whole duration of the file, which means that from the server's point of view, the connection could be open for an hour. That is not accepted in some server configurations.
+
+There are some ways to mitigate the problem:
+- If you have access to the HTTP server configuration, it could be possible to increase the timeouts.
+- It is possible to increase the local in-memory cache for the streamer. This can play time, in a sense. If the file fits in the local cache, the connection to the server is closed sooner and the problem disappears. The disadvantage is that for big files, this may not be feasible. But it is possible to experiment with the local cache sizes (see the maxPrebufferedByteCount property)
+- Download the files before starting to stream and then stream them as a local file
