@@ -144,3 +144,11 @@ There are some ways to mitigate the problem:
 - If you have access to the HTTP server configuration, it could be possible to increase the timeouts.
 - It is possible to increase the local in-memory cache for the streamer. This can play time, in a sense. If the file fits in the local cache, the connection to the server is closed sooner and the problem disappears. The disadvantage is that for big files, this may not be feasible (think about allocating, say 20MB of cache memory). But it is possible to experiment with the local cache sizes (see the maxPrebufferedByteCount property). By default FreeStreamer caches a maximum of 1MB of data. This works reasonably well for small files.
 - Download the files before starting to stream and then stream them as a local file.
+
+## Is it possible to cache the streamed files to disk?
+
+Yes. Caching is supported for non-continuous streams. Caching is controller by the following properties in FSAudioStream:
+
+* **cacheDirectory** - This is automatically set to the user's document directory. This is where the cached content is stored.
+* **cacheEnabled** - Set this to YES to enable caching. This is NO by default.
+* **maxDiskCacheSize** - Set this to control the maximum cache size. The default is 100MB.
