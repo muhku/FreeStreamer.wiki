@@ -147,7 +147,7 @@ There are some ways to mitigate the problem:
 
 ## Is it possible to cache the streamed files to disk?
 
-Yes. Caching is supported for non-continuous streams. Caching is controller by the following properties in FSAudioStream:
+Yes. Caching is supported for non-continuous streams. Caching is controlled by the following properties in FSAudioStream:
 
 * **cacheDirectory** - This is automatically set to the user's document directory. This is where the cached content is stored.
 * **cacheEnabled** - Set this to YES to enable caching. This is NO by default.
