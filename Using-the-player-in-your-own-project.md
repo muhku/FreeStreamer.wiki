@@ -1,6 +1,3 @@
-Using the player in your own project
-====================
-
 Please follow the following steps to use the player in your own project:
 
 1. Make sure you have the following frameworks linked to your project:
