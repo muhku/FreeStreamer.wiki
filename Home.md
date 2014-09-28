@@ -1,2 +1,2 @@
-[Frequently Asked Questions](https://github.com/muhku/FreeStreamer/wiki/FreeStreamer-FAQ)
-[Using the player in your own project](https://github.com/muhku/FreeStreamer/wiki/Using-the-player-in-your-own-project)
+- [Frequently Asked Questions](https://github.com/muhku/FreeStreamer/wiki/FreeStreamer-FAQ)
+- [Using the player in your own project](https://github.com/muhku/FreeStreamer/wiki/Using-the-player-in-your-own-project)
