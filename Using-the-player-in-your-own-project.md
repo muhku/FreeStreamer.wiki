@@ -77,4 +77,4 @@ request.onFailure = ^() {
 [request start];
 ```
 
-That's it! For more examples, please take a look at the example project. For instance, you may want to observe notifications on the audio stream state.
+That's it! For more examples, please take a look at the example project. For instance, you may want to use the onStateChange, onMetaDataAvailable and onFailure blocks to handle state changes.
