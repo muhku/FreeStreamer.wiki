@@ -100,6 +100,8 @@ http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/playFromOffset:
 
 Yes. See [setPlayRate](http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/setPlayRate:) in FSAudioStream. Notice that you may have to increase the buffer sizes accordingly using FSStreamConfiguration.
 
+Please notice that the stream must be in the "PLAYING" state for setPlayRate to have effect.
+
 ## How does the stream buffering / preloading works?
 
 If the stream receives more data from the network than is currently needed for playback, it is cached. The maximum number of cached bytes is determined by the maxPrebufferedByteCount property in the FSStreamConfiguration class:
