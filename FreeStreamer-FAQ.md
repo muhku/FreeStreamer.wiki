@@ -154,3 +154,13 @@ Yes. Caching is supported for non-continuous streams. Caching is controlled by t
 * **cacheDirectory** - This is automatically set to the user's document directory. This is where the cached content is stored.
 * **cacheEnabled** - Set this to _YES_ to enable caching. Caching is enabled by default.
 * **maxDiskCacheSize** - Set this to control the maximum cache size. The default is 100MB.
+
+## I cannot stream files with a very short duration. How can I fix it?
+
+With very short files (2-3 seconds), the minimum required decode queue length may be more than the audio packets contained in the file. If you need to stream such files, consider decreasing the the decode queue length until the file plays. You could try for instance the following in [https://github.com/muhku/FreeStreamer/blob/master/Common/FSAudioStream.mm#L79 FSAudioStream.mm]:
+
+<pre>
+self.decodeQueueSize = 64;
+</pre>
+
+Note that having a too short decode queue length can cause glitches to the audio playback.
