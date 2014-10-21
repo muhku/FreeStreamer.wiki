@@ -157,7 +157,7 @@ Yes. Caching is supported for non-continuous streams. Caching is controlled by t
 
 ## I cannot stream files with a very short duration. How can I fix it?
 
-With very short files (2-3 seconds), the minimum required decode queue length may be more than the audio packets contained in the file. If you need to stream such files, consider decreasing the the decode queue length until the file plays. You could try for instance the following in [https://github.com/muhku/FreeStreamer/blob/master/Common/FSAudioStream.mm#L79 FSAudioStream.mm]:
+With very short files (2-3 seconds), the minimum required decode queue length may be more than the audio packets contained in the file. If you need to stream such files, consider decreasing the the decode queue length until the file plays. You could try for instance the following in [FSAudioStream.mm](https://github.com/muhku/FreeStreamer/blob/master/Common/FSAudioStream.mm#L79):
 
 <pre>
 self.decodeQueueSize = 64;
