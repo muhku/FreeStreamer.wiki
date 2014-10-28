@@ -38,7 +38,7 @@ Some servers may send an incorrect MIME type. In this case, FreeStreamer may not
 ```
 audioStream.strictContentTypeChecking = NO;
 // Optionally, set the content-type where to fallback to
-audioStream.defaultContentType = "audio/mpeg";
+audioStream.defaultContentType = @"audio/mpeg";
 ```
 
 For streaming playlists, you need to use the [FSAudioController.h](https://github.com/muhku/FreeStreamer/blob/master/Common/FSAudioController.h) class. The class has some additional logic to resolve the playback URLs. Again, declare the class:
