@@ -41,7 +41,7 @@ audioStream.strictContentTypeChecking = NO;
 audioStream.defaultContentType = @"audio/mpeg";
 ```
 
-For streaming playlists, you need to use the [FSAudioController.h](https://github.com/muhku/FreeStreamer/blob/master/Common/FSAudioController.h) class. The class has some additional logic to resolve the playback URLs. Again, declare the class:
+For streaming playlists, you need to use the [FSAudioController.h](http://freestreamer.io/api/Classes/FSAudioController.html) class. The class has some additional logic to resolve the playback URLs. Again, declare the class:
 
 ```
 @class FSAudioController;
@@ -61,7 +61,7 @@ _audioController.url = @"http://www.example.com/my_playlist.pls";
 [_audioController play];
 ```
 
-It is also possible to check the exact content of the stream by using the [FSCheckContentTypeRequest.h](https://github.com/muhku/FreeStreamer/blob/master/Common/FSCheckContentTypeRequest.h) and [FSParsePlaylistRequest.h](https://github.com/muhku/FreeStreamer/blob/master/Common/FSParsePlaylistRequest.h) classes:
+It is also possible to check the exact content of the stream by using the [FSCheckContentTypeRequest.h](http://freestreamer.io/api/Classes/FSCheckContentTypeRequest.html) and [FSParsePlaylistRequest.h](http://freestreamer.io/api/Classes/FSParsePlaylistRequest.html) classes:
 
 ```
 FSCheckContentTypeRequest *request = [[FSCheckContentTypeRequest alloc] init];
