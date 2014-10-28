@@ -77,4 +77,4 @@ request.onFailure = ^() {
 [request start];
 ```
 
-That's it! For more examples, please take a look at the example project. For instance, you may want to use the onStateChange, onMetaDataAvailable and onFailure blocks to handle state changes.
+That's it! For more examples, please take a look at the example project. For instance, you may want to use the [onStateChange](http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/onStateChange), [onMetaDataAvailable](http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/onMetaDataAvailable) and [onFailure](http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/onFailure) blocks to handle state changes.
