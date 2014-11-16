@@ -164,3 +164,13 @@ self.decodeQueueSize = 64;
 </pre>
 
 Note that having a too short decode queue length can cause glitches to the audio playback.
+
+## I'm confused with all these buffering properties. How does it work?
+
+FreeStreamer buffers compressed audio packets to the memory in order to avoid playback glitches in bad network conditions.
+
+**maxPrebufferedByteCount** - determines the maximum avoid of cached data in memory
+**requiredInitialPrebufferedByteCountForContinuousStream** - determines how much audio data there must be in order the playback to start for continuous streams
+**requiredInitialPrebufferedByteCountForNonContinuousStream** - the same as the previous but non-continuous streams
+
+The _requiredInitialPrebufferedByteCountForContinuousStream_ and _requiredInitialPrebufferedByteCountForNonContinuousStream_ may cause slight details to the playback start in slow networks. If you want to avoid that, you can set the both properties to 0 and no prebuffering will be required. The audio will start to play when there is a minimal amount of audio packets required by the decode queue size property.
