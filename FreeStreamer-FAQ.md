@@ -190,4 +190,4 @@ Use the configuration key predefinedHttpHeaderValues. Example:
     [stream playFromURL:[NSURL URLWithString:@"http://www.example.com/"]];
 </pre>
 
-Please notice that any predefined HTTP headers override the existing HTTP headers, so pay attention to the header values set!
+This could be useful for OAuth authenticated streams, for instance. Please notice that any predefined HTTP headers override the existing HTTP headers, so pay attention to the header values set!
