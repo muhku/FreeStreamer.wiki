@@ -174,3 +174,18 @@ FreeStreamer buffers compressed audio packets to the memory in order to avoid pl
 **requiredInitialPrebufferedByteCountForNonContinuousStream** - the same as the previous but non-continuous streams
 
 The _requiredInitialPrebufferedByteCountForContinuousStream_ and _requiredInitialPrebufferedByteCountForNonContinuousStream_ may cause slight details to the playback start in slow networks. If you want to avoid that, you can set the both properties to 0 and no prebuffering will be required. The audio will start to play when there is a minimal amount of audio packets required by the decode queue size property.
+
+## How to add custom HTTP headers to the request when streaming?
+
+Use the configuration key predefinedHttpHeaderValues. Example:
+
+<pre>
+    FSStreamConfiguration *config = [[FSStreamConfiguration alloc] init];
+    
+    config.predefinedHttpHeaderValues = @{@"header1" : @"value1",
+                                          @"header2" : @"value2"};
+    
+    stream = [[FSAudioStream alloc] initWithConfiguration:config];
+
+    [stream playFromURL:[NSURL URLWithString:@"http://www.example.com/"]];
+</pre>
