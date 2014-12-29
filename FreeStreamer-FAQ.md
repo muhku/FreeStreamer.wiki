@@ -191,3 +191,7 @@ Use the configuration key predefinedHttpHeaderValues. Example:
 </pre>
 
 This could be useful for OAuth authenticated streams, for instance. Please notice that any predefined HTTP headers override the existing HTTP headers, so pay attention to the header values set!
+
+## How do I preload a stream?
+
+First call [preload](http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/preload) for the stream you want to preload. Calling play after that will start the stream playback.
