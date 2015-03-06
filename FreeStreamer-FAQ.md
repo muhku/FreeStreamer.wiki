@@ -189,3 +189,5 @@ This could be useful for OAuth authenticated streams, for instance. Please notic
 ## How do I preload a stream?
 
 First call [preload](http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/preload) for the stream you want to preload. Calling play after that will start the stream playback.
+
+Notice that FSAudioController does preloading automatically for the next playlist items, unless you disable it: http://freestreamer.io/api/Classes/FSAudioController.html#//api/name/preloadNextPlaylistItemAutomatically
