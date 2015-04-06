@@ -191,3 +191,9 @@ This could be useful for OAuth authenticated streams, for instance. Please notic
 First call [preload](http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/preload) for the stream you want to preload. Calling play after that will start the stream playback.
 
 Notice that FSAudioController does preloading automatically for the next playlist items, unless you disable it: http://freestreamer.io/api/Classes/FSAudioController.html#//api/name/preloadNextPlaylistItemAutomatically
+
+## Can I measure the quality of streaming?
+
+Yes. Enable the DO_STATKEEPING define in the demo project: https://github.com/muhku/FreeStreamer/blob/master/FreeStreamerMobile/FSPlayerViewController.m#L29
+
+Logs will be produced and you can observe the streaming statistics on the go.
