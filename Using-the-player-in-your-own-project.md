@@ -41,7 +41,7 @@ audioStream.strictContentTypeChecking = NO;
 audioStream.defaultContentType = @"audio/mpeg";
 ```
 
-For streaming playlists, you need to use the [FSAudioController](http://freestreamer.io/api/Classes/FSAudioController.html) class. The class has some additional logic to resolve the playback URLs. Again, declare the class:
+For streaming playlists, you need to use the [FSAudioController](http://muhku.github.io/FreeStreamer/api/Classes/FSAudioController.html) class. The class has some additional logic to resolve the playback URLs. Again, declare the class:
 
 ```
 @class FSAudioController;
@@ -61,7 +61,7 @@ _audioController.url = @"http://www.example.com/my_playlist.pls";
 [_audioController play];
 ```
 
-It is also possible to check the exact content of the stream by using the [FSCheckContentTypeRequest](http://freestreamer.io/api/Classes/FSCheckContentTypeRequest.html) and [FSParsePlaylistRequest](http://freestreamer.io/api/Classes/FSParsePlaylistRequest.html) classes:
+It is also possible to check the exact content of the stream by using the [FSCheckContentTypeRequest](http://muhku.github.io/FreeStreamer/api/Classes/FSCheckContentTypeRequest.html) and [FSParsePlaylistRequest](http://muhku.github.io/FreeStreamer/api/Classes/FSParsePlaylistRequest.html) classes:
 
 ```
 FSCheckContentTypeRequest *request = [[FSCheckContentTypeRequest alloc] init];
@@ -77,4 +77,4 @@ request.onFailure = ^() {
 [request start];
 ```
 
-That's it! For more examples, please take a look at the example project. For instance, you may want to use the [onStateChange](http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/onStateChange), [onMetaDataAvailable](http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/onMetaDataAvailable) and [onFailure](http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/onFailure) blocks to handle state changes.
+That's it! For more examples, please take a look at the example project. For instance, you may want to use the [onStateChange](http://muhku.github.io/FreeStreamer/api/Classes/FSAudioStream.html#//api/name/onStateChange), [onMetaDataAvailable](http://muhku.github.io/FreeStreamer/api/api/Classes/FSAudioStream.html#//api/name/onMetaDataAvailable) and [onFailure](http://muhku.github.io/FreeStreamer/api/Classes/FSAudioStream.html#//api/name/onFailure) blocks to handle state changes.
