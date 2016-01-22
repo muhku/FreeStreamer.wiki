@@ -58,7 +58,7 @@ NSURL *url = [NSURL fileURLWithPath:fileName];
 stream.outputFile = url;
 </pre>
 
-The other possibility is to access the PCM audio samples via _FSPCMAudioStreamDelegate_ protocol and then store them. You can choose whatever format you will use for storing. You need to implement the logic in the delegate yourself.
+The other possibility is to access the PCM audio samples via _FSPCMAudioStreamDelegate_ protocol. There is the [FSPCMAudioSampleCapturer](https://github.com/muhku/FreeStreamer/blob/master/Additions/FSPCMAudioSampleCapturer.h) delegate which handles the logic.
 
 ## How can I seek a stream?
 
