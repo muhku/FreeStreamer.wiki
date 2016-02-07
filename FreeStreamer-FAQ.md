@@ -43,7 +43,7 @@ C++ Standard Library = libstdc++ (GNU C++ ...
 
 With strict content-type checking, if the server responds a non-audio type as the [MIME](http://en.wikipedia.org/wiki/Internet_media_type) type of the stream, the stream won't play. But if the strict content-type checking is disabled, FreeStreamer will try to play the stream regardless of the MIME type.
 
-Defining the AS_RELAX_CONTENT_TYPE_CHECK macro changes the default behavior so that strict content-type checking is disabled by default (see [audio_stream.cpp](https://github.com/muhku/FreeStreamer/blob/master/astreamer/audio_stream.cpp#L17):17).
+You can change the default behavior by supplying your own stream configuration and changing the requireStrictContentTypeChecking property. It is also possible to change the property during runtime with the FSAudioStream property strictContentTypeChecking.
 
 ## How can I record a stream?
 
