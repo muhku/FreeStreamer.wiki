@@ -1,3 +1,5 @@
+## iOS
+
 To use FreeStreamer simply means linking with the framework. Drop the FreeStreamer framework to your project (_FreeStreamer/FreeStreamer.xcodeproj_). In project settings / Build Phases, add FreeStreamer.framework in Link Binary With Libraries like you would do with any system frameworks.
 
 If you want to support background audio, add *App plays audio* and *App downloads content from network* to the target's *Required background modes*. You can find the property by clicking on the target on Xcode and opening the Info tab.
@@ -69,3 +71,7 @@ request.onFailure = ^() {
 ```
 
 That's it! For more examples, please take a look at the example project. For instance, you may want to use the [onStateChange](http://muhku.github.io/FreeStreamer/api/Classes/FSAudioStream.html#//api/name/onStateChange), [onMetaDataAvailable](http://muhku.github.io/FreeStreamer/api/api/Classes/FSAudioStream.html#//api/name/onMetaDataAvailable) and [onFailure](http://muhku.github.io/FreeStreamer/api/Classes/FSAudioStream.html#//api/name/onFailure) blocks to handle state changes.
+
+## OS X
+
+For OS X, you can either use CocoaPods or manually link with the framework. For manual linking, see FreeStreamerDesktop/FreeStreamerDesktop.xcodeproj
