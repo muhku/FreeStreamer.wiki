@@ -74,4 +74,4 @@ That's it! For more examples, please take a look at the example project. For ins
 
 ## OS X
 
-For OS X, you can either use CocoaPods or manually link with the framework. For manual linking, see FreeStreamerDesktop/FreeStreamerDesktop.xcodeproj
+For OS X, you can either use CocoaPods or manually link with the framework. For manual linking, see _FreeStreamerDesktop/FreeStreamerDesktop.xcodeproj_
