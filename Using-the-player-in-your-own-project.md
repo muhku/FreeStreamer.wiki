@@ -1,15 +1,6 @@
-Please follow the following steps to use the player in your own project:
+To use FreeStreamer simply means linking with the framework. Drop the FreeStreamer framework to your project (_FreeStreamer/FreeStreamer.xcodeproj_). In project settings / Build Phases, add FreeStreamer.framework in Link Binary With Libraries like you would do with any system frameworks.
 
-1. Make sure you have the following frameworks linked to your project:
-   - _CFNetwork.framework_
-   - _AudioToolbox.framework_
-   - _AVFoundation.framework_
-   - _libxml2.dylib_ (add ```$(SDKROOT)/usr/include/libxml2``` to the header search path, if not found)
-   - _MediaPlayer.framework_ (iOS only)
-
-2. Add the [Common](https://github.com/muhku/FreeStreamer/tree/master/Common) and [astreamer](https://github.com/muhku/FreeStreamer/tree/master/astreamer) directories to your project. Try building the project now and it should compile successfully.
-
-3. **iOS only**: If you want to support background audio, add *App plays audio* and *App downloads content from network* to the target's *Required background modes*. You can find the property by clicking on the target on Xcode and opening the Info tab.
+If you want to support background audio, add *App plays audio* and *App downloads content from network* to the target's *Required background modes*. You can find the property by clicking on the target on Xcode and opening the Info tab.
 
 You can now stream an audio file like this. Declare the stream in your header file:
 
@@ -25,7 +16,7 @@ Initialize and use the stream in your implementation:
 
 
 ```
-#import "FSAudioStream.h"
+#import <FreeStreamer/FreeStreamer.h>
 
 _audioStream = [[FSAudioStream alloc] init];
 [_audioStream playFromURL:[NSURL URLWithString:@"http://www.example.com/audio_file.mp3"]];
@@ -54,7 +45,7 @@ For streaming playlists, you need to use the [FSAudioController](http://muhku.gi
 And use it:
 
 ```
-#import "FSAudioStream.h"
+#import <FreeStreamer/FreeStreamer.h>
 
 _audioController = [[FSAudioController alloc] init];
 _audioController.url = @"http://www.example.com/my_playlist.pls";
