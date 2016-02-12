@@ -1,6 +1,6 @@
 ## iOS
 
-To use FreeStreamer simply means linking with the framework. Drop the FreeStreamer framework to your project (_FreeStreamer/FreeStreamer.xcodeproj_). In project settings / Build Phases, add FreeStreamer.framework in Link Binary With Libraries like you would do with any system frameworks.
+To use FreeStreamer simply means linking with FreeStreamer.framework. Drop FreeStreamer.framework to your project (_FreeStreamer/FreeStreamer.xcodeproj_). In project settings / Build Phases, add FreeStreamer.framework in Link Binary With Libraries as you would do with any system framework.
 
 If you want to support background audio, add *App plays audio* and *App downloads content from network* to the target's *Required background modes*. You can find the property by clicking on the target on Xcode and opening the Info tab.
 
@@ -74,4 +74,4 @@ That's it! For more examples, please take a look at the example project. For ins
 
 ## OS X
 
-For OS X, you can either use CocoaPods or manually link with the framework. For manual linking, see _FreeStreamerDesktop/FreeStreamerDesktop.xcodeproj_
+For OS X, you can either use CocoaPods or manually link the classes from FreeStreamer.framework. For manual linking, see _FreeStreamerDesktop/FreeStreamerDesktop.xcodeproj_
