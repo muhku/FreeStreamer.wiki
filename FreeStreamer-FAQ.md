@@ -196,6 +196,6 @@ Notice that FSAudioController does preloading automatically for the next playlis
 
 ## Can I measure the quality of streaming?
 
-Yes. Enable the DO_STATKEEPING define in the demo project: https://github.com/muhku/FreeStreamer/blob/master/FreeStreamerMobile/FSPlayerViewController.m#L29
+Yes. Enable the DO_STATKEEPING define in the demo project: https://github.com/muhku/FreeStreamer/blob/master/FreeStreamerMobile/FreeStreamerMobile/FSPlayerViewController.m#L27
 
 Logs will be produced and you can observe the streaming statistics on the go.
