@@ -10,7 +10,7 @@ The volume parameter is between 0.0 to 1.0. Note that with this approach, though
 
 ## Is it possible to customize the stream buffer sizes?
 
-Yes. Use [FSStreamConfiguration](http://freestreamer.io/api/Classes/FSStreamConfiguration.html) and use initWithConfiguration to create the stream:
+Yes. Use [FSStreamConfiguration](http://muhku.github.io/FreeStreamer/api/Classes/FSStreamConfiguration.html) and use initWithConfiguration to create the stream:
 
 <pre>
 FSStreamConfiguration *config = [[FSStreamConfiguration alloc] init];
@@ -91,14 +91,14 @@ Let's say you are streaming a file and want to resume the playback from the midd
 
 For this, you need to store the current seek byte offset before the stream gets stopped (it must be in the playing state). See:
 
-http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/currentSeekByteOffset
+http://muhku.github.io/FreeStreamer/api/Classes/FSAudioStream.html#//api/name/currentSeekByteOffset
 
 Then, you start the stream playback with the playFromOffset method by providing the offset that was stored:
-http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/playFromOffset:
+http://muhku.github.io/FreeStreamer/api/Classes/FSAudioStream.html#//api/name/playFromOffset:
 
 ## Is there a way to play a stream at a faster rate than 1x?
 
-Yes. See [setPlayRate](http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/setPlayRate:) in FSAudioStream. Notice that you may have to increase the buffer sizes accordingly using FSStreamConfiguration.
+Yes. See [setPlayRate](http://muhku.github.io/FreeStreamer/api/Classes/FSAudioStream.html#//api/name/setPlayRate:) in FSAudioStream. Notice that you may have to increase the buffer sizes accordingly using FSStreamConfiguration.
 
 Please notice that the stream must be in the "PLAYING" state for setPlayRate to have effect.
 
@@ -106,13 +106,13 @@ Please notice that the stream must be in the "PLAYING" state for setPlayRate to 
 
 If the stream receives more data from the network than is currently needed for playback, it is cached. The maximum number of cached bytes is determined by the maxPrebufferedByteCount property in the FSStreamConfiguration class:
 
-http://freestreamer.io/api/Classes/FSStreamConfiguration.html#//api/name/maxPrebufferedByteCount
+http://muhku.github.io/FreeStreamer/api/Classes/FSStreamConfiguration.html#//api/name/maxPrebufferedByteCount
 
 By default, 1MB is cached.
 
 To get the preload progress (how many bytes are loaded), use the prebufferedByteCount property in FSAudioStream:
 
-http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/prebufferedByteCount
+http://muhku.github.io/FreeStreamer/api/Classes/FSAudioStream.html#//api/name/prebufferedByteCount
 
 ## How can I play local files?
 
@@ -190,9 +190,9 @@ This could be useful for OAuth authenticated streams, for instance. Please notic
 
 ## How do I preload a stream?
 
-First call [preload](http://freestreamer.io/api/Classes/FSAudioStream.html#//api/name/preload) for the stream you want to preload. Calling play after that will start the stream playback.
+First call [preload](http://muhku.github.io/FreeStreamer/api/Classes/FSAudioStream.html#//api/name/preload) for the stream you want to preload. Calling play after that will start the stream playback.
 
-Notice that FSAudioController does preloading automatically for the next playlist items, unless you disable it: http://freestreamer.io/api/Classes/FSAudioController.html#//api/name/preloadNextPlaylistItemAutomatically
+Notice that FSAudioController does preloading automatically for the next playlist items, unless you disable it: http://muhku.github.io/FreeStreamer/api/Classes/FSAudioController.html#//api/name/preloadNextPlaylistItemAutomatically
 
 ## Can I measure the quality of streaming?
 
